@@ -82,8 +82,10 @@ def find_data_dir():
         if (candidate / "interim" / "03_CAP200AB.parquet").exists():
             return candidate
 
+from pathlib import Path
 
-DATA = find_data_dir()
+BASE_DIR = Path(__file__).resolve().parent
+DATA = BASE_DIR / "data"
 COVER_PATH = DATA / "interim" / "01_CARATULA.parquet"
 CROPS_PATH = DATA / "interim" / "03_CAP200AB.parquet"
 GEO_PATH = DATA / "raw" / "LIM_PROVINCIAL_PERU_MIN.json"
